@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #include "common.hpp"
 
 size_t recv_all(int sock_fd, void *buffer, size_t len)

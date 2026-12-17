@@ -1,34 +1,39 @@
-# Client server app for message management
-The project aims to implement an application that respects the client-server
-model for message management. Thus, it is realized multiplexing TCP and UDP
-connections using sockets and using a data type for a predefined protocol
-over UDP.
+# tcp_udp_client_server
 
-##### Contributor: Dumitrascu Filip-Teodor
+A publish-subscribe message broker in C++: **UDP clients** publish values on topics, and
+**TCP clients** subscribe to topics, wildcards included, and receive every matching message.
+One server handles all of them at once with **epoll**.
 
-## Content
-1. [TCP client](#tcp-client)
-2. [UDP client](#udp-client)
-3. [Server](#server)
+> The UDP publisher (`udp_client/`, Python) and its sample payloads were provided; the server, the
+> TCP client and the protocol between them are my implementation.
 
-## TCP client
-It can communicate with the server from which it receives one of the subscribe/
-unsubscribe commands, server redirected requests, or exit command to disconnect
-from the server. By communicating with the server, it subscribes to various
-topics and receives at the time of sending by clients UDP, payloads with data
-relevant to the chosen topic. Can subscribe to more topics simultaneously. 
+```
+UDP publishers ──(topic, type, value)──▶ server ──(framed messages over TCP)──▶ TCP subscribers
+                                          │
+                                  epoll over stdin, the UDP socket,
+                                  the listening socket and every client
+```
 
-## UDP client
-They communicate with the server and send payloads of data to it. The data
-is parsed to match the topic to which the tcp clients are subscribed to or
-may subscribe to.
+## Features
 
-## Server
-Being the intermediary of all actions, it has a multitude of functionalities
-performed on various sockets simultaneously. It communicates with the stdin
-from where it can disconnect both all clients and itself, with udp_fd from
-where it receives data payloads from udp clnents, with tcp_fd for connecting
-other tcp clients to the server and with the connected tcp clients for sending
-payloads to the topics to which they are subscribed. Clients cannot connect
-over active ids and cannot request invalid requests. The server works with an
-unlimited number of clients and messages
+- **One event loop:** the server multiplexes stdin, the UDP socket, the listening TCP socket and
+  every connected client with `epoll`, so any number of clients is served by a single thread.
+- **Topics with wildcards:** topics have levels (`city/sensors/100/temperature`); `+` matches exactly
+  one level and `*` matches any number of levels, e.g. `city/+/100/*`.
+- **Typed payloads:** UDP messages carry an `INT`, `SHORT_REAL`, `FLOAT` or `STRING`, decoded by
+  the server from their binary layout before being forwarded.
+- **Message framing over TCP:** TCP is a byte stream, so messages are sent and received whole
+  with `send_all` / `recv_all`, and Nagle's algorithm is disabled (`TCP_NODELAY`) for low latency.
+- **Client identity:** every TCP client connects with an ID; a second client with an ID already in
+  use is refused.
+- **Commands:** clients type `subscribe <topic>`, `unsubscribe <topic>` and `exit`; `exit` on the
+  server's stdin closes every client and the server.
+
+## Build and run
+
+```bash
+make
+./server <port>
+./subscriber <id> <server_ip> <port>
+python3 udp_client/udp_client.py <server_ip> <port>
+```

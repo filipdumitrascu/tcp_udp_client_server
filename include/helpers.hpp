@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #ifndef __HELPERS_H__
 #define __HELPERS_H__
 

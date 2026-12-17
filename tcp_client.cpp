@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #include "common.hpp"
 
 void cleanup_client(int epoll_fd, int sock_fd)

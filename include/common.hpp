@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #ifndef __COMMON_H__
 #define __COMMON_H__
 

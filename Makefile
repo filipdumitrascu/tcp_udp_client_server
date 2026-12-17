@@ -1,4 +1,4 @@
-# 323CA Dumitrascu Filip-Teodor
+# Dumitrascu Filip-Teodor
 SOURCES_SERVER=server.cpp lib/common.cpp lib/helpers.cpp
 SOURCES_TCP_CLIENT=tcp_client.cpp lib/common.cpp
 CFLAGS=-c -Wall -Werror -Wno-error=unused-variable

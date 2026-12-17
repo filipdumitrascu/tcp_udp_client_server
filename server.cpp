@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #include "helpers.hpp"
 
 void run_server(int tcp_fd, int udp_fd)

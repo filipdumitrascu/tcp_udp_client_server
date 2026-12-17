@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #ifndef __W_EPOLL_H__
 #define __W_EPOLL_H__
 

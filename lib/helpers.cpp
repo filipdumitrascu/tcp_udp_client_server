@@ -1,4 +1,4 @@
-// 323CA Dumitrascu Filip-Teodor
+// Dumitrascu Filip-Teodor
 #include "helpers.hpp"
 
 void split_string(char *str, std::vector<char *> &substrs)
